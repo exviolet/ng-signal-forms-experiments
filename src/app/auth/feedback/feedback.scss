@@ -1,0 +1,54 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  font-family: Roboto, Arial, sans-serif;
+}
+
+.feedback-container {
+  width: 100%;
+  max-width: 450px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.feedback_card__container {
+  padding: 48px 40px 36px 40px !important;
+  border-radius: 8px;
+  box-shadow:
+    0 1px 3px rgba(60, 64, 67, 0.3),
+    0 4px 8px rgba(60, 64, 67, 0.15);
+  display: block;
+}
+
+.feedback-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn_go_back_login {
+  margin-top: 16px;
+  border-radius: 4px;
+}
+
+.btn_submit {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 4px;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.25px;
+  text-transform: none;
+}
+/* .form__fil_pass {
+  position: relative;
+  top: 10px;
+} */
+
+mat-form-field {
+  width: 100%;
+}

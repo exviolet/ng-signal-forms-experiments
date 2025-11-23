@@ -28,9 +28,10 @@
             placeholder="Enter your password"
             autocomplete="current-password"
           />
-          @if (loginForm.password().invalid() && loginForm.password().touched()) {
-          <mat-error>Please enter a valid password.</mat-error>
-          }
+          @if (loginForm.password().touched()) { @for (error of loginForm.password().errors(); track
+          error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+          } }
         </mat-form-field>
 
         <button matButton class="btn_reset" type="button" (click)="resetForm()">Reset</button>

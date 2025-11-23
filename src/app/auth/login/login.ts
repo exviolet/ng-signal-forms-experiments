@@ -66,6 +66,12 @@ export class Login {
     submit(this.loginForm, async (form) => {
       try {
         await firstValueFrom(this.loginService.login(form().value()));
+
+        this.loginModel.set({
+          email: '',
+          password: '',
+        });
+
         return undefined;
       } catch (error) {
         return customError({

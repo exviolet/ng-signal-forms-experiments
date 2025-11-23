@@ -1,3 +1,70 @@
-<p>feedback works!</p>
+{{ feedbackForm().value() | json }}
 
-<a matButton routerLink="/">Go Back Login</a>
+<div class="feedback-container">
+  <mat-card class="feedback_card__container">
+    <div class="feedback-card-content">
+      <form (submit)="submitForm($event)">
+        <mat-form-field class="w-100 form__fill_full_name">
+          <mat-label>Describe Your Feedback: </mat-label>
+          <textarea
+            [field]="feedbackForm.message"
+            matInput
+            type="text"
+            placeholder="Enter message"
+          ></textarea>
+          @if (feedbackForm.message().touched()) { @for (error of feedbackForm.message().errors();
+          track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+          } }
+        </mat-form-field>
+
+        <mat-form-field class="w-100 form__fill_full_name">
+          <mat-label>Full Name</mat-label>
+          <input
+            [field]="feedbackForm.fullName"
+            matInput
+            type="text"
+            placeholder="Enter your Full Name"
+            autocomplete="name"
+          />
+          @if (feedbackForm.fullName().touched()) { @for (error of feedbackForm.fullName().errors();
+          track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+          } }
+        </mat-form-field>
+
+        <mat-form-field class="w-100 form__fil_email">
+          <mat-label>Email</mat-label>
+          <input
+            [field]="feedbackForm.email"
+            matInput
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
+          @if (feedbackForm.email().touched()) { @for (error of feedbackForm.email().errors(); track
+          error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+          } }
+        </mat-form-field>
+
+        @if (feedbackForm().errors().length) {
+        <mat-error style="margin-bottom: 10px; display: block">
+          @for (error of feedbackForm().errors(); track error.kind) { {{ error.message }} }
+        </mat-error>
+        }
+
+        <button
+          [disabled]="feedbackForm().invalid() || feedbackForm().submitting()"
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="btn_submit"
+        >
+          Submit
+        </button>
+        <a matButton class="btn_go_back_login" routerLink="/">Go Back Login</a>
+      </form>
+    </div>
+  </mat-card>
+</div>
