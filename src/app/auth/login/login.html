@@ -1,1 +1,51 @@
-<p>login works!</p>
+{{ loginForm().value() | json }}
+
+<div class="login-container">
+  <mat-card class="card__container">
+    <div class="card-content">
+      <form (submit)="submitForm($event)">
+        <mat-form-field class="w-100 form__fil_email">
+          <mat-label>Email</mat-label>
+          <input
+            [field]="loginForm.email"
+            matInput
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+          />
+          @if (loginForm.email().touched()) { @for (error of loginForm.email().errors(); track
+          error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+          } }
+        </mat-form-field>
+
+        <mat-form-field class="w-100 form__fil_pass">
+          <mat-label>Password</mat-label>
+          <input
+            [field]="loginForm.password"
+            matInput
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+          />
+          @if (loginForm.password().invalid() && loginForm.password().touched()) {
+          <mat-error>Please enter a valid password.</mat-error>
+          }
+        </mat-form-field>
+
+        <button matButton class="btn_reset" type="button" (click)="resetForm()">Reset</button>
+
+        <button
+          [disabled]="loginForm().invalid() || loginForm().submitting()"
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="btn_login"
+        >
+          Login
+        </button>
+        <a matButton class="btn_feedback" routerLink="/feedback">FeedBack</a>
+      </form>
+    </div>
+  </mat-card>
+</div>
