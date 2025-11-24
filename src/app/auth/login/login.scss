@@ -3,7 +3,7 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #f8f9fa;
+  background-color: #0000;
   font-family: Roboto, Arial, sans-serif;
 }
 
@@ -62,6 +62,13 @@ mat-form-field {
 
 .btn_feedback {
   margin-top: 16px;
-  margin-left: 236px;
+  /* margin-left: 236px; */
+  border-radius: 4px;
+}
+
+.btn_register {
+  margin-left: 221px;
+  position: relative;
+  bottom: 40px;
   border-radius: 4px;
 }
