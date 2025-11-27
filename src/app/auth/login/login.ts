@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
+import { customError, email, Field, form, required, schema, submit } from '@angular/forms/signals';
 import { MatCard } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { customError, email, Field, form, required, schema, submit } from '@angular/forms/signals';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatError } from '@angular/material/form-field';
 import { JsonPipe } from '@angular/common';

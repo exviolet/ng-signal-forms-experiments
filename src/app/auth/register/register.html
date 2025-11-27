@@ -1,3 +1,60 @@
-<p>register works!</p>
+{{ registrationForm().value() | json }}
 
-<a matButton class="btn_go_back_login" routerLink="/">Go Back Login</a>
+<div class="register-container">
+  <mat-card class="card__container">
+    <div class="card-content">
+      <form (submit)="submitForm($event)">
+        <h2 class="text-3xl font-bold mb-8">Register</h2>
+
+        <mat-form-field class="w-100 form__fil">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" [field]="registrationForm.email" />
+        </mat-form-field>
+
+        <mat-form-field class="w-100 form__fil">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" [field]="registrationForm.password" />
+          @for (error of registrationForm.password().errors(); track error.kind) {
+          <mat-error> {{ error.message }} </mat-error> }
+        </mat-form-field>
+
+        <mat-form-field class="w-100 form__fil">
+          <mat-label>Confirim Password</mat-label>
+          <input matInput type="password" [field]="registrationForm.confirmPassword" />
+          @for (error of registrationForm.confirmPassword().errors(); track error.kind) {
+          <mat-error> {{ error.message }} </mat-error> }
+        </mat-form-field>
+
+        <mat-form-field class="w-100">
+          <mat-label>Country</mat-label>
+          <mat-select [field]="registrationForm.country">
+            <mat-option value="Poland">Poland</mat-option>
+            <mat-option value="Greece">Greece</mat-option>
+            <mat-option value="US">US</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        @if (!registrationForm.state().hidden()) {
+        <mat-form-field class="w-100">
+          <mat-label>State</mat-label>
+          <input matInput type="text" [field]="registrationForm.state" />
+        </mat-form-field>
+
+        }
+
+        <div class="actions" style="display: flex; justify-content: flex-end; margin-top: 16px">
+          <button
+            mat-raised-button
+            class="btn_register"
+            color="primary"
+            type="submit"
+            [disabled]="registrationForm().invalid()"
+          >
+            Register
+          </button>
+        </div>
+        <a matButton class="btn_go_back_login" routerLink="/">Go Back Login</a>
+      </form>
+    </div>
+  </mat-card>
+</div>
