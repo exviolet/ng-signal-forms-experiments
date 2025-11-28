@@ -26,7 +26,7 @@ export interface Player {
 export class PlayerService {
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://127.0.0.1:8000/api/players/';
+  private apiUrl = 'http://192.168.1.85:8000/api/players/';
 
   getPlayerStats(): Observable<Player> {
     return this.http.get<Player>(this.apiUrl);

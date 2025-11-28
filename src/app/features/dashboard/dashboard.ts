@@ -25,13 +25,23 @@ export class Dashboard implements OnInit {
         max: 100,
         ticks: {
           stepSize: 20,
+          color: '#9B9B9B',
+          backdropColor: 'rgba(255, 255, 255, 0)',
         },
         grid: {
-          color: '#9B9B9B',
+          color: '#4D4D4D',
         },
         angleLines: {
+          color: '#4D4D4D',
+        },
+        pointLabels: {
           color: '#9B9B9B',
         },
+      },
+    },
+    elements: {
+      line: {
+        borderWidth: 1,
       },
     },
     plugins: {
