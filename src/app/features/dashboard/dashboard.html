@@ -1,12 +1,28 @@
 <div class="dashboard-container">
   @if (isLoaded()) {
-  <h2 class="text-3xl font-bold mb-8">Player Profile: {{ playerName() }}</h2>
+  <div class="header-section">
+    <h2 class="text-3xl font-bold">Team: {{ teamName() }}</h2>
+    <p>Compare players stats</p>
+  </div>
+
+  <mat-form-field class="player-selector">
+    <mat-label>Select Players to Compare</mat-label>
+    <mat-select
+      [value]="selectedPlayers"
+      (selectionChange)="onPlayersChange($event.value)"
+      multiple
+    >
+      @for (player of players(); track player.id) {
+      <mat-option [value]="player"> {{ player.first_name }} {{ player.last_name }} </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
 
   <div class="chart-wrapper">
     <canvas baseChart [data]="radarChartData" [options]="radarChartOptions" [type]="radarChartType">
     </canvas>
   </div>
   } @else {
-  <p>Loading player statistics...</p>
+  <p>Loading...</p>
   }
 </div>

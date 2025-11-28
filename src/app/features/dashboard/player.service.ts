@@ -20,15 +20,21 @@ export interface Player {
   specifications: PlayerSpecifications;
 }
 
+export interface Team {
+  id: number;
+  name: string;
+  players: Player[];
+}
+
 @Injectable({
   providedIn: 'root',
 })
 export class PlayerService {
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://192.168.1.85:8000/api/players/';
+  private apiUrl = 'http://192.168.1.85:8000/api/team/';
 
-  getPlayerStats(): Observable<Player> {
-    return this.http.get<Player>(this.apiUrl);
+  getTeamStats(): Observable<Team> {
+    return this.http.get<Team>(this.apiUrl);
   }
 }
